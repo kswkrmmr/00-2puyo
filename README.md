@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Puyo Puyo
 
-## Getting Started
+Next.js 16 + TypeScript + Tailwind CSS v4 で作ったぷよぷよゲーム。
 
-First, run the development server:
+## 起動
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`http://localhost:3100` をブラウザで開く。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 操作
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| 操作 | キー |
+|---|---|
+| 左移動 | `←` / `A` |
+| 右移動 | `→` / `D` |
+| 左回転 | `Z` |
+| 右回転 | `X` / `↑` |
+| 高速落下 | `↓` / `S` |
+| 即時落下 | `Space` |
+| 一時停止 / 再開 | `P` / `Escape` |
+| リスタート | `R` |
 
-## Learn More
+## 技術スタック
 
-To learn more about Next.js, take a look at the following resources:
+- **Next.js 16** (App Router, Turbopack)
+- **TypeScript** (strict mode)
+- **Tailwind CSS v4**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ディレクトリ構成
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/
+├── game/           # ゲームロジック（純粋関数）
+│   ├── types.ts    # 型定義・定数
+│   ├── board.ts    # 盤面操作（移動・回転・落下・ゴースト）
+│   ├── logic.ts    # BFS 連鎖判定・消去処理
+│   └── scoring.ts  # スコア計算・ハイスコア保存
+├── hooks/
+│   ├── useGameState.ts  # useReducer によるゲーム状態管理
+│   ├── useGameLoop.ts   # RAF + accumulator による落下ループ
+│   └── useKeyboard.ts   # キーボード入力（DAS 対応）
+└── components/
+    ├── PuyoGame.tsx         # ゲームルートコンポーネント
+    ├── GameBoard.tsx        # 盤面描画
+    ├── NextPuyoPreview.tsx  # NEXT / NEXT2 表示
+    └── ScorePanel.tsx       # スコア・操作ボタン
+```
